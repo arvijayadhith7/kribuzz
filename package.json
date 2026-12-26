@@ -1,0 +1,37 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @krikbuzz/api",
+    "dev:worker": "npm run dev -w @krikbuzz/worker",
+    "dev:web": "npm run dev -w @krikbuzz/web",
+    "build:web": "npm run build -w @krikbuzz/web",
+    "db:migrate": "npm run db:migrate -w @krikbuzz/api",
+    "db:seed": "npm run db:seed -w @krikbuzz/api",
+    "typecheck": "npm run typecheck -w @krikbuzz/shared && npm run typecheck -w @krikbuzz/api && npm run typecheck -w @krikbuzz/web",
+    "test": "vitest run",
+    "load": "tsx tests/load/ws-load.ts",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration tests/contract"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2",
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0",
+    "ws": "^8.18.0",
+    "@types/ws": "^8.5.13",
+    "pg": "^8.13.0",
+    "@types/pg": "^8.11.10",
+    "@types/node": "^22.0.0"
+  }
+}
